@@ -22,7 +22,9 @@ plt.xlabel("Region")
 plt.ylabel("Total Revenue ($)")
 plt.tight_layout()
 plt.savefig("charts/q1_revenue_by_region.png")
-plt.show() 
+plt.show()  
+
+# The South region had the highest revenue with a total of $605,454.95.
 
 # --- Exercise 2 ---
 # Which month had the highest revenue?
@@ -51,4 +53,45 @@ plt.ylabel("Total Revenue ($)")
 plt.xticks(range(1, 13))
 plt.tight_layout()
 plt.savefig("charts/q2_monthly_trend.png")
+plt.show() 
+
+# December had the highest revenue at $199,684.11.
+# This was 26.48% higher than the average monthly revenue.
+
+# --- Exercise 3 ---
+# How are order amounts spread out?
+
+# Find the average and median order size.
+print("Mean order size:", round(df["revenue"].mean(), 2))
+print("Median order size:", round(df["revenue"].median(), 2))
+
+# Create a histogram to see how order amounts are spread out.
+plt.figure(figsize=(8, 5))
+plt.hist(df["revenue"], bins=20, color="purple", edgecolor="black")
+plt.title("Order Size Distribution")
+plt.xlabel("Order Revenue ($)")
+plt.ylabel("Number of Orders")
+plt.tight_layout()
+plt.savefig("charts/q3_order_distribution.png")
+plt.show() 
+
+# --- Exercise 4 ---
+# Which product category brings in the most revenue?
+
+# Add up the revenue for each product category.
+category_revenue = df.groupby("product_category")["revenue"].sum().sort_values(ascending=False)
+
+print(category_revenue)
+
+# I chose a bar chart because it makes it easy to compare revenue
+# between product categories.
+
+plt.figure(figsize=(8, 5))
+plt.bar(category_revenue.index, category_revenue.values, color="orange")
+plt.title("Revenue by Product Category")
+plt.xlabel("Product Category")
+plt.ylabel("Total Revenue ($)")
+plt.xticks(rotation=45)
+plt.tight_layout()
+plt.savefig("charts/q4_custom.png")
 plt.show()
