@@ -16,7 +16,8 @@ print(region_revenue)
 
 # Create a bar chart to compare revenue between regions.
 plt.figure(figsize=(8, 5))
-plt.bar(region_revenue["region"], region_revenue["revenue"], color="steelblue")
+# --- Exercise 5 ---
+sns.barplot(data=region_revenue, x="region", y="revenue", color="steelblue")
 plt.title("Total Revenue by Region")
 plt.xlabel("Region")
 plt.ylabel("Total Revenue ($)")
@@ -24,7 +25,10 @@ plt.tight_layout()
 plt.savefig("charts/q1_revenue_by_region.png")
 plt.show()  
 
-# The South region had the highest revenue with a total of $605,454.95.
+# The South region had the highest revenue with a total of $605,454.95. 
+
+# Seaborn makes it easier to create the chart because I can
+# use the column names directly from the DataFrame.
 
 # --- Exercise 2 ---
 # Which month had the highest revenue?
@@ -73,7 +77,11 @@ plt.xlabel("Order Revenue ($)")
 plt.ylabel("Number of Orders")
 plt.tight_layout()
 plt.savefig("charts/q3_order_distribution.png")
-plt.show() 
+plt.show()  
+
+# The average order size was $409.32, and the median was $144.99.
+# The distribution appears to be skewed to the right because
+# larger orders bring the average up.
 
 # --- Exercise 4 ---
 # Which product category brings in the most revenue?
@@ -94,4 +102,35 @@ plt.ylabel("Total Revenue ($)")
 plt.xticks(rotation=45)
 plt.tight_layout()
 plt.savefig("charts/q4_custom.png")
-plt.show()
+plt.show() 
+
+# Electronics brought in the most revenue with $622,376.87.
+# The business could focus more on electronics since they
+# bring in more money than the other product categories. 
+
+# Exercise 6
+
+# Find the total revenue and number of orders for each region.
+region_summary = df.groupby("region").agg(
+    total_revenue=("revenue", "sum"),
+    order_count=("order_id", "count")
+).reset_index()
+
+# Find the average order value for each region.
+region_summary["average_order_value"] = (
+    region_summary["total_revenue"] / region_summary["order_count"]
+).round(2)
+
+print(region_summary)
+
+# Find which region has the most orders.
+print("Most orders:", region_summary.loc[region_summary["order_count"].idxmax(), "region"])
+
+# Find which region has the highest average order value.
+print("Highest average order value:", region_summary.loc[region_summary["average_order_value"].idxmax(), "region"])
+
+# The South region had the most orders with a total of 1465.
+# The North region had the highest average order value at $454.
+# Even though the South had more orders, customers in the
+# North spent more money per order on average. 
+
