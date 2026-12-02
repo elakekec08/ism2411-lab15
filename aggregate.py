@@ -1,13 +1,36 @@
+# Self-Assessment
+
+# 1. I think someone who has never seen the data before could
+# understand my charts because each one has a clear title and
+# labels. The charts make it easy to compare the results and
+# see which values are higher or lower.
+
+# 2. The South region had the highest revenue at $605,454.95,
+# which was about 28.62% higher than the average regional revenue.
+#
+# December had the highest monthly revenue at $199,684.11,
+# which was 26.48% higher than the monthly average.
+#
+# The average order size was $409.32, while the median was
+# $144.99. The median gives a better idea of a typical order
+# because larger orders bring the average up.
+
+# 3. The hardest part for me was figuring out how to group
+# the data and choose the right chart for each question.
+# Once I understood how to do it, the rest became easier.
+# I feel more prepared to work on the capstone now.
+
+
 import pandas as pd
 import matplotlib.pyplot as plt
 import seaborn as sns
 
 df = pd.read_csv("data/clean_sales.csv", parse_dates=["order_date"])
 
-
+# ------------------------------------------
 # --- Exercise 1 ---
 # Which region brings in the most revenue?
-
+# ------------------------------------------
 # Add up the revenue for each region and sort from highest to lowest.
 region_revenue = df.groupby("region")["revenue"].sum().reset_index()
 region_revenue = region_revenue.sort_values("revenue", ascending=False)
@@ -30,8 +53,10 @@ plt.show()
 # Seaborn makes it easier to create the chart because I can
 # use the column names directly from the DataFrame.
 
+# ------------------------------------
 # --- Exercise 2 ---
 # Which month had the highest revenue?
+# ------------------------------------
 
 # Get the month from each order date.
 df["month"] = df["order_date"].dt.month
@@ -62,8 +87,10 @@ plt.show()
 # December had the highest revenue at $199,684.11.
 # This was 26.48% higher than the average monthly revenue.
 
+# ----------------------------------
 # --- Exercise 3 ---
 # How are order amounts spread out?
+# ----------------------------------
 
 # Find the average and median order size.
 print("Mean order size:", round(df["revenue"].mean(), 2))
@@ -83,9 +110,10 @@ plt.show()
 # The distribution appears to be skewed to the right because
 # larger orders bring the average up.
 
+# --------------------------------------------------
 # --- Exercise 4 ---
 # Which product category brings in the most revenue?
-
+# --------------------------------------------------
 # Add up the revenue for each product category.
 category_revenue = df.groupby("product_category")["revenue"].sum().sort_values(ascending=False)
 
